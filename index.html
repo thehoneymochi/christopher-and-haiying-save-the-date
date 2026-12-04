@@ -1188,9 +1188,19 @@
       </div>
       <div class="form-panel">
         <form id="interestForm" novalidate method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSekXogGk0c6S0b--TnkzsD3tpQr7yBKkI-BwIeA6c4uZE3LBA/formResponse" target="gformFrame">
+          <input type="hidden" name="entry.569488914_sentinel" value="" />
+          <input type="hidden" name="entry.1000911168_sentinel" value="" />
+          <input type="hidden" name="entry.585926182_sentinel" value="" />
+          <input type="hidden" name="entry.2086862542_sentinel" value="" />
+          <input type="hidden" name="entry.1508625367_sentinel" value="" />
+          <input type="hidden" name="entry.299291713_sentinel" value="" />
+          <input type="hidden" name="entry.2090099717_sentinel" value="" />
+          <input type="hidden" name="emailReceipt" value="true" />
           <input type="hidden" name="fvv" value="1" />
+          <input type="hidden" name="partialResponse" id="fPartialResponse" value="" />
           <input type="hidden" name="pageHistory" value="0" />
-          <input type="hidden" name="draftResponse" value="[]" />
+          <input type="hidden" name="fbzx" id="fFbzx" value="" />
+          <input type="hidden" name="submissionTimestamp" value="-1" />
           <input type="hidden" name="emailAddress" id="fEmailAddress" value="" />
           <div class="f-grid two" style="margin-bottom:22px;">
             <div class="f-field">
@@ -1402,13 +1412,19 @@
        hard-reload test on Dec 4, 2026, while the same answers sent
        through the Google Form directly were recorded). The form also
        carries the hidden fields a direct Google Forms submission
-       sends (fvv, pageHistory, draftResponse), plus a hidden
-       emailAddress field, synced from the Email answer in the submit
-       handler below, because Google's email collection expects it
-       alongside the entry.371886793 Email question. Google's
-       confirmation page loads inside the hidden iframe, so this page
-       stays put, and the thank-you panel shows once the iframe has
-       finished loading. */
+       sends, as found by a diagnostic of the live form on Dec 4,
+       2026: one empty sentinel per radio question
+       (entry.*_sentinel), emailReceipt=true, fvv=1, partialResponse,
+       pageHistory=0, fbzx and submissionTimestamp=-1. There is no
+       draftResponse in the direct form; partialResponse is used
+       instead, carrying the same per-submission token as fbzx,
+       generated fresh in the submit handler below. The form also
+       carries a hidden emailAddress field, synced from the Email
+       answer in the submit handler below, because Google's email
+       collection expects it alongside the entry.371886793 Email
+       question. Google's confirmation page loads inside the hidden
+       iframe, so this page stays put, and the thank-you panel shows
+       once the iframe has finished loading. */
     form.addEventListener('submit', function (e) {
       if (!form.checkValidity()) {
         e.preventDefault();
@@ -1419,6 +1435,22 @@
       var emailAddressField = document.getElementById('fEmailAddress');
       if (emailField && emailAddressField) {
         emailAddressField.value = emailField.value;
+      }
+      /* Fresh per-submission token, a large integer like the ones
+         Google uses, shared by partialResponse and fbzx so the two
+         match for this submission. Built as a digit string so it
+         keeps full precision beyond Number.MAX_SAFE_INTEGER. */
+      var token = String(Math.floor(Math.random() * 9) + 1);
+      for (var ti = 0; ti < 18; ti++) {
+        token += String(Math.floor(Math.random() * 10));
+      }
+      var partialField = document.getElementById('fPartialResponse');
+      var fbzxField = document.getElementById('fFbzx');
+      if (partialField) {
+        partialField.value = '[null,null,"' + token + '"]';
+      }
+      if (fbzxField) {
+        fbzxField.value = token;
       }
       formSubmitted = true;
       formError.hidden = true;
