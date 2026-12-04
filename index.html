@@ -1397,6 +1397,10 @@
       submitBtn.textContent = 'Sending...';
       formError.hidden = true;
       var data = new URLSearchParams(new FormData(form));
+      var emailField = document.getElementById('fEmail');
+      if (emailField && emailField.value) {
+        data.set('emailAddress', emailField.value);
+      }
       fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: data })
         .then(function () {
           form.hidden = true;
