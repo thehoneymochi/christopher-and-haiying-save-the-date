@@ -1187,7 +1187,11 @@
         <p style="margin:0;"><strong>No worries if you can't make it.</strong> We still love you, and we know you wish you could be there. Please be as accurate as you can with your answers, it really helps us plan this journey.</p>
       </div>
       <div class="form-panel">
-        <form id="interestForm" novalidate>
+        <form id="interestForm" novalidate method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSekXogGk0c6S0b--TnkzsD3tpQr7yBKkI-BwIeA6c4uZE3LBA/formResponse" target="gformFrame">
+          <input type="hidden" name="fvv" value="1" />
+          <input type="hidden" name="pageHistory" value="0" />
+          <input type="hidden" name="draftResponse" value="[]" />
+          <input type="hidden" name="emailAddress" id="fEmailAddress" value="" />
           <div class="f-grid two" style="margin-bottom:22px;">
             <div class="f-field">
               <label class="lab" for="fFirst">Your first name *</label>
@@ -1296,6 +1300,7 @@
           <button class="btn" type="submit" id="submitBtn">Send Your Reply</button>
           <p class="form-error" id="formError" hidden></p>
         </form>
+        <iframe name="gformFrame" id="gformFrame" title="Google Form submission" style="display:none;" aria-hidden="true" tabindex="-1"></iframe>
         <div class="form-thanks" id="formThanks" hidden>
           <div class="dh dh-font">&#22221;</div>
           <p class="big">Thank you, we have your reply.</p>
@@ -1379,40 +1384,56 @@
     var thanks = document.getElementById('formThanks');
     var submitBtn = document.getElementById('submitBtn');
     var formError = document.getElementById('formError');
+    var gframe = document.getElementById('gformFrame');
+    var formSubmitted = false;
     /* The entry.* field names MUST match the live Google Form exactly.
-       Verified against the form on Dec 3, 2026: the Elephant Sanctuary
-       question is entry.1508625367 and the Thailand Wedding question is
-       entry.299291713. The page previously sent stale IDs for those two
-       required questions, so Google rejected every submission with a
-       400 ("This is a required question") while this page's no-cors
-       fetch still resolved and showed the thank-you — replies looked
-       sent but were never recorded. A test POST with the corrected IDs
-       returned 200, "Your response has been recorded". If the Google
-       Form's questions are ever recreated, re-check these IDs. */
-    var FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSekXogGk0c6S0b--TnkzsD3tpQr7yBKkI-BwIeA6c4uZE3LBA/formResponse';
+       Verified against the form on Dec 4, 2026: all 15 entry.* names on
+       this page match the live form, including the Elephant Sanctuary
+       question (entry.1508625367) and the Thailand Wedding question
+       (entry.299291713). If the Google Form's questions are ever
+       recreated, re-check these IDs.
+
+       Submission is a NORMAL form POST to the formResponse URL,
+       targeted at the hidden iframe on this page, exactly like Google
+       Forms itself submits. An earlier version sent the answers with
+       a JavaScript fetch in the background instead; Google silently
+       rejected those posts and recorded nothing, even after an
+       emailAddress field was added to the fetch body (confirmed by a
+       hard-reload test on Dec 4, 2026, while the same answers sent
+       through the Google Form directly were recorded). The form also
+       carries the hidden fields a direct Google Forms submission
+       sends (fvv, pageHistory, draftResponse), plus a hidden
+       emailAddress field, synced from the Email answer in the submit
+       handler below, because Google's email collection expects it
+       alongside the entry.371886793 Email question. Google's
+       confirmation page loads inside the hidden iframe, so this page
+       stays put, and the thank-you panel shows once the iframe has
+       finished loading. */
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        form.reportValidity();
+        return;
+      }
+      var emailField = document.getElementById('fEmail');
+      var emailAddressField = document.getElementById('fEmailAddress');
+      if (emailField && emailAddressField) {
+        emailAddressField.value = emailField.value;
+      }
+      formSubmitted = true;
+      formError.hidden = true;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
-      formError.hidden = true;
-      var data = new URLSearchParams(new FormData(form));
-      var emailField = document.getElementById('fEmail');
-      if (emailField && emailField.value) {
-        data.set('emailAddress', emailField.value);
-      }
-      fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: data })
-        .then(function () {
-          form.hidden = true;
-          thanks.hidden = false;
-          thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        })
-        .catch(function () {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Your Reply';
-          formError.hidden = false;
-          formError.innerHTML = 'Something went wrong sending that. Please try again, or use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSekXogGk0c6S0b--TnkzsD3tpQr7yBKkI-BwIeA6c4uZE3LBA/viewform" target="_blank" rel="noopener">form here</a>.';
-        });
+      /* No preventDefault on a valid submit: the browser sends the
+         form itself, as a real POST, into the hidden iframe named by
+         the form's target attribute. */
+    });
+    gframe.addEventListener('load', function () {
+      if (!formSubmitted) return;
+      formSubmitted = false;
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   })();
 </script>
