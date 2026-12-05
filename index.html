@@ -929,6 +929,70 @@
     .f-grid.two{grid-template-columns:1fr 1fr;}
     section{padding-top:64px;}
   }
+  /* ---------- Desktop only (min-width:769px): match the mobile look ----------
+     Everything in this block applies at 769px and wider ONLY. Nothing at
+     phone widths (768px and under) changes in any way.
+
+     Colour balance: on a desktop browser set to dark mode the page's
+     dark-scheme palette took over — near-black brown section grounds with
+     the journey legs' hardcoded dark text sitting unreadably on top of
+     them, and the dark band ending mid-sentence where each leg's cream
+     painting begins. The phone renders the warm cream light palette, so
+     on desktop the light palette is now held at every width regardless
+     of the browser's colour scheme: cream grounds, dark ink text, the
+     legs sitting wholly on cream exactly as they do on the phone, and
+     the ink icons visible against it. The three dark-scheme overlays
+     (countdown numbers, Prague panel, Journey panel) are likewise held
+     to their light versions here. */
+  @media (min-width:769px){
+    :root{
+      --bg:#faf5ea;
+      --bg-soft:#faf5ea;
+      --card:#faf5ea;
+      --ink:#33261a;
+      --ink-soft:#6b5744;
+      --red:#8e1f1f;
+      --red-deep:#6f1414;
+      --red-bright:#a92a24;
+      --gold:#a8842f;
+      --gold-soft:#c9a86a;
+      --line:#dcc9a3;
+      --shadow:0 10px 30px rgba(84,54,20,.14);
+      color-scheme:light;
+    }
+    .cd-num{color:var(--red-deep);}
+    .prague-wc::before{background:linear-gradient(rgba(250,245,234,.62), rgba(250,245,234,.18) 60%, rgba(250,245,234,0));}
+    /* Journey at a Glance: the ink-mountain watermark is brought up
+       slightly and the cream veil eased a touch, so the mountains read
+       as a proper watermark across the whole panel instead of a pale
+       smudge at the top. */
+    .journey{background-position:center 62%;}
+    .journey::before{background:linear-gradient(rgba(250,245,234,.90), rgba(250,245,234,.78));}
+    /* Countdown: lining, tabular figures on desktop, so all four
+       numbers share one height and one baseline (the font's old-style
+       figures made 366 / 29 / 26 stand tall while 10 sat small and
+       low) and the seconds stop shifting width as they tick. */
+    .cd-num{font-variant-numeric:lining-nums tabular-nums;}
+    /* Journey at a Glance: the China-to-Thailand date stays on one
+       line on desktop instead of wrapping under itself. */
+    .tl-date{flex:0 0 200px; white-space:nowrap;}
+    /* Wide-screen photo crops: both portrait photos are cropped by
+       height alone on a wide screen. The laughing photo before the
+       form is reframed up so both faces are in frame, and the
+       ring/hands photo is reframed down so the hands sit in the
+       middle of the band instead of at its bottom edge — the same
+       framing the phone shows. */
+    .photo-band.text-top img{object-position:center 62%;}
+    .photo-band:not(.tall):not(.text-top) img{object-position:center 20%;}
+    /* China leg painting: on a wide screen the cover crop left the
+       art's upper half as blank pale sky. Zooming the painting in a
+       little and settling the crop lower brings the mountains and
+       river up into the art area, much closer to the phone's framing. */
+    .legs .leg:first-child .leg-art{
+      background-size:135% auto;
+      background-position:18% 60%;
+    }
+  }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .cover,.letter,.flap-wrap,.seal,.crack,.flap-under-shadow,.flap-cast-shadow,.flap-front{transition:none;}
