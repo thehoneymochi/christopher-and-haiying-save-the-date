@@ -849,6 +849,14 @@
   .leg p{margin:0 0 12px; color:var(--ink);}
   .leg ul{margin:0 0 8px; padding-left:20px; color:var(--ink-soft);}
   .leg ul li{margin:3px 0;}
+  .leg-links{margin:12px 0 2px; display:flex; flex-wrap:wrap; gap:8px 24px;}
+  .leg-links a{
+    color:var(--gold); font-weight:600; text-decoration:none;
+    border-bottom:1px solid var(--gold-soft); padding-bottom:2px;
+  }
+  .leg-links a:hover,.leg-links a:focus-visible{color:var(--red); border-bottom-color:var(--red);}
+  .leg.wc .leg-links a{color:#8a6a24; border-bottom-color:#b28c3e;}
+  .leg.wc .leg-links a:hover,.leg.wc .leg-links a:focus-visible{color:#8e1f1f; border-bottom-color:#8e1f1f;}
   .tag{
     display:inline-block; border:1px solid var(--gold-soft); color:var(--gold);
     font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
@@ -1224,6 +1232,10 @@
             <li>For this part, you are more than welcome to invite whoever you like. The more the merrier.</li>
           </ul>
           <span class="tag">Wisdom Valley</span><span class="tag">Pattaya</span><span class="tag">Dates tentative</span>
+          <p class="leg-links">
+            <a href="https://thailand.tomorrowland.com/en/welcome/" target="_blank" rel="noopener">Visit Tomorrowland Thailand</a>
+            <a href="https://www.youtube.com/watch?v=k5yQBhDnrvM" target="_blank" rel="noopener">Watch the Tomorrowland Belgium 2026 Aftermovie for a taste of the magic</a>
+          </p>
           </div>
           <div class="leg-art" aria-hidden="true"></div>
         </article>
