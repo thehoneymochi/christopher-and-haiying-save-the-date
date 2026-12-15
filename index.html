@@ -858,6 +858,61 @@
   .leg-links a:hover,.leg-links a:focus-visible{color:var(--red); border-bottom-color:var(--red);}
   .leg.wc .leg-links a{color:#8a6a24; border-bottom-color:#b28c3e;}
   .leg.wc .leg-links a:hover,.leg.wc .leg-links a:focus-visible{color:#8e1f1f; border-bottom-color:#8e1f1f;}
+  /* Tomorrowland ticket panel: one warm cream information panel at
+     the end of section 5, after the two gold links, in the same
+     note-box treatment as the rest of the page — thin gold border,
+     rounded corners, serif type, red and gold accents only. The
+     section grows to fit it (height:auto) and the painting below
+     keeps a fixed height, so nothing is clipped at any width. */
+  .leg.wc.stage{height:auto;}
+  .leg.wc.stage .leg-art{flex:0 0 auto; height:500px; margin-top:30px;}
+  @media (max-width:759px){ .leg.wc.stage .leg-art{height:540px;} }
+  .tml-panel{
+    background:#faf5ea; border:1px solid #dcc9a3; border-radius:22px;
+    padding:30px 28px 32px; margin-top:28px; text-align:left; color:#33261a;
+  }
+  .tml-panel .tml-eyebrow{
+    letter-spacing:.26em; text-transform:uppercase; font-size:.72rem;
+    font-weight:600; color:#a8842f; margin:0 0 8px;
+  }
+  .tml-panel h4{
+    font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;
+    font-size:1.7rem; font-weight:700; line-height:1.15;
+    color:#8e1f1f; margin:0 0 12px; padding:0;
+  }
+  .tml-panel p{margin:0 0 14px; color:#3a2c1e; font-size:1.02rem; line-height:1.58;}
+  .tml-panel .tml-lead{font-size:1.1rem;}
+  .tml-cols{display:grid; gap:20px; margin:22px 0 20px;}
+  @media (min-width:760px){ .tml-cols{grid-template-columns:1fr 1fr; gap:28px;} }
+  .tml-panel h5{
+    font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;
+    font-size:1.28rem; font-weight:700; line-height:1.2;
+    color:#8e1f1f; margin:0 0 6px;
+  }
+  .tml-cols p{margin:0;}
+  .tml-panel .tml-tip{margin:0;}
+  .tml-panel .tml-tip strong,
+  .tml-panel .tml-caution strong{color:#8e1f1f;}
+  .tml-panel hr{border:none; border-top:1px solid #dcc9a3; margin:30px 0;}
+  .tml-panel .tml-closing{
+    font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;
+    font-size:1.32rem; font-weight:700; line-height:1.3;
+    color:#8e1f1f; margin:18px 0 0;
+  }
+  .tml-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;}
+  .tml-actions a{
+    flex:1 1 260px; display:inline-flex; align-items:center; justify-content:center;
+    text-align:center; text-decoration:none; min-height:52px;
+    font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;
+    font-weight:700; font-size:1.14rem; line-height:1.2; letter-spacing:.02em;
+    padding:13px 24px; border-radius:999px;
+  }
+  .tml-actions .tml-btn-red{background:#8e1f1f; border:1px solid #6f1414; color:#f7ecd4;}
+  .tml-actions .tml-btn-red:hover,.tml-actions .tml-btn-red:focus-visible{background:#6f1414;}
+  .tml-actions .tml-btn-gold{background:transparent; border:1px solid #a8842f; color:#33261a;}
+  .tml-actions .tml-btn-gold:hover,.tml-actions .tml-btn-gold:focus-visible{border-color:#8e1f1f; color:#8e1f1f;}
+  .tml-actions a:focus-visible{outline:2px solid #c9a86a; outline-offset:2px;}
+  @media (max-width:759px){ .tml-panel{padding:26px 22px 28px;} }
   .tag{
     display:inline-block; border:1px solid var(--gold-soft); color:var(--gold);
     font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
@@ -1237,6 +1292,32 @@
             <a href="https://thailand.tomorrowland.com/en/welcome/" target="_blank" rel="noopener">Visit Tomorrowland Thailand</a>
             <a href="https://www.youtube.com/watch?v=k5yQBhDnrvM" target="_blank" rel="noopener">Watch the Tomorrowland Belgium 2026 Aftermovie for a taste of the magic</a>
           </p>
+          <div class="tml-panel">
+            <p class="tml-eyebrow">Tomorrowland Tickets</p>
+            <h4>Pre-register first</h4>
+            <p class="tml-lead">Pre-registration opens Wed Dec 16, 2026 at 4:00 pm Thailand / 1:00 am Pacific, through your Tomorrowland Account. It is free, commits you to nothing, and it is the only route into the 2027 ticket sales.</p>
+            <div class="tml-cols">
+              <div>
+                <h5>What it does</h5>
+                <p>First 20 pre-registrants per country of residence get access to a separate dedicated sale ahead of the general release.</p>
+              </div>
+              <div>
+                <h5>What it does not do</h5>
+                <p>It does not reserve a pass, hotel room or shuttle seat, and it does not guarantee a ticket. It is your place in the queue to buy, not the ticket itself.</p>
+              </div>
+            </div>
+            <p class="tml-tip"><strong>Tip:</strong> check your Tomorrowland Account sign-in and details before Dec 15 night, not at 1:00 am.</p>
+            <hr />
+            <p class="tml-eyebrow">Sale Estimate, Not Official</p>
+            <h4>When will 2027 tickets go on sale?</h4>
+            <p>2027 sale dates, ticket types and prices have not been announced yet. Based on 2026, when First 20 and Hotel Packages went on sale Feb 28 and the Worldwide Sale was Mar 7, all at 4:00 pm Thailand / 1:00 am Pacific, if Tomorrowland repeats the Saturday pattern, First 20 and Hotel Packages could land around Sat Feb 27, 2027, and the Worldwide Sale around Sat Mar 6, 2027, likely at 4:00 pm Thailand / 1:00 am Pacific again.</p>
+            <p class="tml-caution"><strong>One caution:</strong> 2027 pre-registration opens about three weeks earlier in the cycle than in 2026. If the same gap repeats, sales could start as early as Feb 5 for First 20 and Hotel Packages, and Feb 12 for Worldwide.</p>
+            <p class="tml-closing">Be ready by Feb 1 with your account, payment method, and guest decisions sorted.</p>
+            <div class="tml-actions">
+              <a class="tml-btn-red" href="https://my.tomorrowland.com/" target="_blank" rel="noopener">Pre-register in your Tomorrowland Account</a>
+              <a class="tml-btn-gold" href="https://www.tomorrowland.com/article/tomorrowland-thailand-2027-announcement/" target="_blank" rel="noopener">Read the official 2027 announcement</a>
+            </div>
+          </div>
           </div>
           <div class="leg-art" aria-hidden="true"></div>
         </article>
