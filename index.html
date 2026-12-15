@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Christopher and Haiying - Save the Date</title>
-<meta name="description" content="Christopher and Haiying are getting married Monday, December 6, 2027 in Chiang Mai, Thailand - join us for the journey" />
+<meta name="description" content="Christopher and Haiying are getting married December 6 or 7, 2027 in Chiang Mai, Thailand - join us for the journey" />
 <meta property="og:title" content="Christopher and Haiying - Save the Date" />
-<meta property="og:description" content="Christopher and Haiying are getting married Monday, December 6, 2027 in Chiang Mai, Thailand - join us for the journey" />
+<meta property="og:description" content="Christopher and Haiying are getting married December 6 or 7, 2027 in Chiang Mai, Thailand - join us for the journey" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://thehoneymochi.github.io/christopher-and-haiying-save-the-date/" />
 <meta property="og:image" content="https://thehoneymochi.github.io/christopher-and-haiying-save-the-date/preview.jpg" />
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Christopher and Haiying - Save the Date" />
-<meta name="twitter:description" content="Christopher and Haiying are getting married Monday, December 6, 2027 in Chiang Mai, Thailand - join us for the journey" />
+<meta name="twitter:description" content="Christopher and Haiying are getting married December 6 or 7, 2027 in Chiang Mai, Thailand - join us for the journey" />
 <meta name="twitter:image" content="https://thehoneymochi.github.io/christopher-and-haiying-save-the-date/preview.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -891,9 +891,47 @@
   }
   .tml-cols p{margin:0;}
   .tml-panel .tml-tip{margin:0;}
-  .tml-panel .tml-tip strong,
-  .tml-panel .tml-caution strong{color:#8e1f1f;}
+  .tml-panel .tml-tip strong{color:#8e1f1f;}
   .tml-panel hr{border:none; border-top:1px solid #dcc9a3; margin:30px 0;}
+  /* Sale estimate grid: three left-aligned columns divided by the
+     same thin gold lines as the rest of the panel. The table is
+     fixed-layout and full width, so on a phone the three columns
+     simply narrow with smaller type instead of scrolling sideways. */
+  .tml-sale-grid{
+    width:100%; table-layout:fixed; border-collapse:collapse;
+    margin:18px 0 0; text-align:left;
+  }
+  .tml-sale-grid th,.tml-sale-grid td{
+    text-align:left; vertical-align:top;
+    padding:16px 14px; border-bottom:1px solid #dcc9a3;
+  }
+  .tml-sale-grid th:first-child,.tml-sale-grid td:first-child{padding-left:2px; width:32%;}
+  .tml-sale-grid th:nth-child(2),.tml-sale-grid td:nth-child(2){width:22%;}
+  .tml-sale-grid th:last-child,.tml-sale-grid td:last-child{padding-right:2px; width:46%;}
+  .tml-sale-grid thead th{
+    font-size:.72rem; font-weight:600; letter-spacing:.22em;
+    text-transform:uppercase; color:#a8842f;
+    padding-top:4px; padding-bottom:10px;
+    border-bottom:1px solid #c9a86a;
+  }
+  .tml-sale-grid tbody th{
+    font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;
+    font-size:1.18rem; font-weight:700; line-height:1.25; color:#8e1f1f;
+  }
+  .tml-sale-grid td{color:#3a2c1e; font-size:1.02rem; line-height:1.45;}
+  .tml-panel .tml-sale-note{
+    font-size:.92rem; line-height:1.52; color:#5a4632; margin:14px 0 0;
+  }
+  @media (max-width:759px){
+    .tml-sale-grid th,.tml-sale-grid td{padding:13px 8px;}
+    .tml-sale-grid th:first-child,.tml-sale-grid td:first-child{padding-left:0; width:30%;}
+    .tml-sale-grid th:nth-child(2),.tml-sale-grid td:nth-child(2){width:22%;}
+    .tml-sale-grid th:last-child,.tml-sale-grid td:last-child{padding-right:0; width:48%;}
+    .tml-sale-grid thead th{font-size:.64rem; letter-spacing:.16em; padding-top:2px; padding-bottom:8px;}
+    .tml-sale-grid tbody th{font-size:1rem; line-height:1.22;}
+    .tml-sale-grid td{font-size:.88rem; line-height:1.38;}
+    .tml-panel .tml-sale-note{font-size:.88rem;}
+  }
   .tml-panel .tml-closing{
     font-family:"Cormorant Garamond","EB Garamond",Georgia,serif;
     font-size:1.32rem; font-weight:700; line-height:1.3;
@@ -1074,7 +1112,7 @@
     <div class="letter" aria-hidden="true">
       <p class="l-save">Save the Date</p>
       <p class="l-names">Christopher <span class="amp">and</span> Haiying</p>
-      <p class="l-date">Monday, December 6, 2027<br />Chiang Mai, Thailand</p>
+      <p class="l-date">December 6 or 7, 2027<br />Chiang Mai, Thailand</p>
       <div class="l-dh dh-font">&#22221;</div>
     </div>
     <div class="env-pocket paper" aria-hidden="true"></div>
@@ -1095,7 +1133,7 @@
       <div class="flap-face flap-front">
         <div class="flap-names" aria-hidden="true">
           <p class="fn-names">Christopher Ubiadas<br /><span class="amp">and</span> Haiying Cheng</p>
-          <p class="fn-when">Monday, December 6, 2027, Chiang Mai, Thailand</p>
+          <p class="fn-when">December 6 or 7, 2027, Chiang Mai, Thailand</p>
         </div>
       </div>
       <div class="seal-half seal-half-top"><img src="assets/img-ceb7c2d345a9.png" alt="" /></div>
@@ -1120,7 +1158,7 @@
       <div class="hero-overlay">
         <p class="save">Save the Date</p>
         <h1>Christopher Ubiadas <span class="amp">and</span> Haiying Cheng</h1>
-        <p class="date">Monday, December 6, 2027</p>
+        <p class="date">Monday, December 6 or Tuesday, December 7, 2027</p>
         <p class="place">Chiang Mai, Thailand</p>
       </div>
     </figure>
@@ -1137,13 +1175,13 @@
       <p class="kicker">Counting Down</p>
       <h2 class="title">Until We Say I Do</h2>
       <div class="rule"><span class="dh-font">&#22221;</span></div>
-      <div class="countdown" role="timer" aria-label="Countdown to December 6, 2027">
+      <div class="countdown" role="timer" aria-label="Countdown to wedding week, December 6, 2027">
         <div class="cd-cell"><div class="cd-num" id="cdDays">--</div><div class="cd-lab">Days</div></div>
         <div class="cd-cell"><div class="cd-num" id="cdHours">--</div><div class="cd-lab">Hours</div></div>
         <div class="cd-cell"><div class="cd-num" id="cdMins">--</div><div class="cd-lab">Minutes</div></div>
         <div class="cd-cell"><div class="cd-num" id="cdSecs">--</div><div class="cd-lab">Seconds</div></div>
       </div>
-      <p class="lead" style="margin-top:20px;">The ceremony and reception are on Monday, December 6, 2027, in Chiang Mai, Thailand.</p>
+      <p class="lead" style="margin-top:20px;">The ceremony and reception will be on Monday, December 6 or Tuesday, December 7, 2027, in Chiang Mai, Thailand. We will confirm the final date as soon as it is locked.</p>
     </div>
   </section>
 
@@ -1190,7 +1228,7 @@
         <li><span class="tl-date">Nov 26 / 28 / Dec 1*</span><span class="tl-what">Fly from China to Thailand<small>Friday, November 26, Sunday, November 28, or Wednesday, December 1, 2027</small></span></li>
         <li><span class="tl-date">By Fri Dec 3</span><span class="tl-what">Arrive in Chiang Mai<small>Settle in ahead of the wedding week</small></span></li>
         <li><span class="tl-date">Dec 1 to 4</span><span class="tl-what">Elephant Sanctuary<small>One day in this window. Exact day to be confirmed, depending on timing and reservation</small></span></li>
-        <li><span class="tl-date">Mon Dec 6</span><span class="tl-what">The Wedding<small>Chiang Mai, Thailand</small></span></li>
+        <li><span class="tl-date">Mon Dec 6 or Tue Dec 7</span><span class="tl-what">The Wedding<small>Chiang Mai, Thailand</small></span></li>
         <li><span class="tl-date">Dec 10 to 12</span><span class="tl-what">Tomorrowland Thailand<small>Wisdom Valley, Pattaya, our RAVEception</small></span></li>
         <li><span class="tl-date">Tue Dec 14*</span><span class="tl-what">Leave for LAX<small>Tuesday, December 14, 2027</small></span></li>
       </ul>
@@ -1267,7 +1305,7 @@
           <img class="leg-icon" src="assets/img-de19cb6c137e.png" alt="" aria-hidden="true" loading="lazy" />
           <div class="num">4</div>
           <h3>Thailand Wedding</h3>
-          <p class="leg-date">Monday, December 6, 2027</p>
+          <p class="leg-date">Monday, December 6 or Tuesday, December 7, 2027</p>
           <p>The main event. An evening wedding in Chiang Mai, with Western vows followed by a night of dinner, drinks, and dancing under the trees. The venue is still to be decided, and we will share it as soon as it is locked in.</p>
           <p>The wedding is 20 and over only, because the legal drinking age in Thailand is 20. Kids are welcome for the travels and everything else around the wedding.</p>
           <span class="tag">Chiang Mai</span><span class="tag">20 and over</span>
@@ -1310,8 +1348,34 @@
             <hr />
             <p class="tml-eyebrow">Sale Estimate, Not Official</p>
             <h4>When will 2027 tickets go on sale?</h4>
-            <p>2027 sale dates, ticket types and prices have not been announced yet. Based on 2026, when First 20 and Hotel Packages went on sale Feb 28 and the Worldwide Sale was Mar 7, all at 4:00 pm Thailand / 1:00 am Pacific, if Tomorrowland repeats the Saturday pattern, First 20 and Hotel Packages could land around Sat Feb 27, 2027, and the Worldwide Sale around Sat Mar 6, 2027, likely at 4:00 pm Thailand / 1:00 am Pacific again.</p>
-            <p class="tml-caution"><strong>One caution:</strong> 2027 pre-registration opens about three weeks earlier in the cycle than in 2026. If the same gap repeats, sales could start as early as Feb 5 for First 20 and Hotel Packages, and Feb 12 for Worldwide.</p>
+            <p>2027 sale dates, ticket types and prices have not been announced yet. This estimate is based on the 2026 timeline.</p>
+            <table class="tml-sale-grid">
+              <thead>
+                <tr>
+                  <th scope="col">Sale</th>
+                  <th scope="col">2026 guide</th>
+                  <th scope="col">2027 estimate</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Pre-registration</th>
+                  <td>Jan 8, 2026</td>
+                  <td>Opens Wed Dec 16, 2026</td>
+                </tr>
+                <tr>
+                  <th scope="row">First 20 and Hotel Packages</th>
+                  <td>Feb 28, 2026</td>
+                  <td>Around Sat Feb 27, 2027, could be as early as Feb 5</td>
+                </tr>
+                <tr>
+                  <th scope="row">Worldwide Sale</th>
+                  <td>Mar 7, 2026</td>
+                  <td>Around Sat Mar 6, 2027, could be as early as Feb 12</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="tml-sale-note">All sales at 4:00 pm Thailand / 1:00 am Pacific. 2027 pre-registration opens about three weeks earlier in the cycle than in 2026, so if the same gap repeats, sales could start on the earlier dates shown.</p>
             <p class="tml-closing">Be ready by Feb 1 with your account, payment method, and guest decisions sorted.</p>
             <div class="tml-actions">
               <a class="tml-btn-red" href="https://my.tomorrowland.com/" target="_blank" rel="noopener">Pre-register in your Tomorrowland Account</a>
@@ -1428,7 +1492,7 @@
 
           <fieldset>
             <legend>Thailand Wedding</legend>
-            <p class="f-desc">Monday, December 6, 2027, Chiang Mai. 20 and over only.</p>
+            <p class="f-desc">Monday, December 6 or Tuesday, December 7, 2027, Chiang Mai. 20 and over only.</p>
             <div class="opts">
               <label class="opt"><input type="radio" name="wedding" value="We would not miss it!" required /><span>We would not miss it!</span></label>
               <label class="opt"><input type="radio" name="wedding" value="Want to, but have to check finances and PTO, keep us informed" /><span>Want to, but have to check finances and PTO, keep us informed</span></label>
@@ -1477,7 +1541,7 @@
 
   <footer>
     <span class="dh dh-font">&#22221;</span>
-    Monday, December 6, 2027, Chiang Mai, Thailand
+    December 6 or 7, 2027, Chiang Mai, Thailand
   </footer>
 
 </main>
